@@ -63,6 +63,24 @@ struct UpdateOdometerIntent: AppIntent {
 struct SientaMaintenanceShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
+            intent: AskClaudeIntent(),
+            phrases: [
+                "\(.applicationName)でClaudeに聞く",
+                "\(.applicationName)でクロードに聞く",
+                "\(.applicationName)に質問",
+            ],
+            shortTitle: "Claudeに聞く",
+            systemImageName: "bubble.left.and.text.bubble.right"
+        )
+        AppShortcut(
+            intent: ResetClaudeConversationIntent(),
+            phrases: [
+                "\(.applicationName)でClaudeとの会話をリセット",
+            ],
+            shortTitle: "会話をリセット",
+            systemImageName: "arrow.counterclockwise"
+        )
+        AppShortcut(
             intent: CheckMaintenanceIntent(),
             phrases: [
                 "\(.applicationName)でメンテナンス確認",

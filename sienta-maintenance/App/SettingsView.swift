@@ -15,6 +15,16 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    NavigationLink {
+                        ClaudeSettingsView()
+                    } label: {
+                        Label("Claudeに聞く", systemImage: "bubble.left.and.text.bubble.right")
+                    }
+                } footer: {
+                    Text("CarPlay中にSiriからClaudeに質問できます。")
+                }
+
+                Section {
                     Stepper("期限の\(settings.soonDays)日前から", value: $settings.soonDays, in: 1...120)
                     Stepper("期限の\(settings.soonKm.formatted())km手前から", value: $settings.soonKm, in: 100...5_000, step: 100)
                     Stepper("走行距離が\(settings.staleOdometerDays)日更新されていなければ", value: $settings.staleOdometerDays, in: 7...180)
